@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: job-agent
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/jobagent?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:Hk9955640114@}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# Gemini AI Configuration
+gemini:
+  api-key: ${GEMINI_API_KEY:AIzaSyDxyZZchoXp8ykA61rq4p101HT3vGJoH5g}
+  model: gemini-2.5-flash
+
+# RapidAPI Configuration (for JSearch)
+rapidapi:
+  key: ${RAPIDAPI_KEY:}
+
+# Scraper Configuration
+scraper:
+  interval-minutes: 30
+  request-delay-ms: 3000
+  max-results-per-source: 50
+
+# File Upload
+upload:
+  dir: ./uploads
